@@ -980,6 +980,20 @@
     "keywords": "chain, link, anchor, technic, 3711, Rebrickable 3711a"
   },
   {
+    "file": "30104k01.dat",
+    "name": "Minifig Chain End",
+    "category": "Chain",
+    "description": "minifig chain end for chain 6L and 17L",
+    "keywords": "chain, end, anchor, 30104, 30104k01, Rebrickable 30104"
+  },
+  {
+    "file": "30104k02.dat",
+    "name": "Minifig Chain Link",
+    "category": "Chain",
+    "description": "minifig chain link for chain 6L and 17L",
+    "keywords": "chain, link, anchor, 30104, 30104k02, Rebrickable 30104"
+  },
+  {
     "file": "92338-f1.dat",
     "name": "Chain 5 Links (Straight)",
     "category": "Chain",
