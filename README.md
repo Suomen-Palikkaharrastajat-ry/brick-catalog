@@ -72,6 +72,15 @@ by the manifest so existing models load, but they are not listed in
 fails when a visible curated part has become a `~Moved to` stub upstream. See
 `AGENTS.md` for the rules.
 
+`data/legacy-part-names.json` lists part names that old saves use but that are
+**not** LDraw parts (not in the official or the unofficial library), so they
+cannot be curated or bundled: currently `3003b`, `3004b` and `3005b`. Each
+entry names the curated part apps should treat it like (`like`) and a reason.
+The build fails if such a name appears in the synced library or the curated
+list (curate it instead), and copies the list to
+`indices/legacy-part-names.json`. brick-studio generates its connectivity
+coverage allow-list from it.
+
 Build outputs (`raw/`, `dist/`, and the `manifests/`, `indices/` and `bundles/`
 that the standalone `build:*` scripts write by default) are not tracked in git.
 Every deploy syncs the LDraw library and rebuilds `dist/` from scratch.

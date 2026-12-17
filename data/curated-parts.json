@@ -2240,5 +2240,34 @@
     "category": "Plate",
     "description": "wedge plate",
     "keywords": "wedge, plate, pointed, bow, hull"
+  },
+  {
+    "file": "94925.dat",
+    "name": "Technic Gear 16 Tooth Reinforced",
+    "category": "Technic",
+    "description": "16-tooth reinforced spur gear with axle hole",
+    "keywords": "gear, 16t, reinforced, technic, cog"
+  },
+  {
+    "file": "32498.dat",
+    "name": "Technic Gear 36 Tooth Double Bevel",
+    "category": "Technic",
+    "description": "36-tooth double bevel gear",
+    "keywords": "gear, 36t, double bevel, technic, cog"
+  },
+  {
+    "file": "32072.dat",
+    "name": "Technic Knob Wheel",
+    "category": "Technic",
+    "description": "technic gear 4 knob (knob wheel); meshes at 90 degrees",
+    "keywords": "gear, knob wheel, 4 knob, technic"
+  },
+  {
+    "file": "50945.dat",
+    "name": "Tyre 16mm D. x 6mm (alias of 50951)",
+    "category": "Vehicle",
+    "description": "LDraw part alias of 50951 (same geometry), kept for existing models",
+    "keywords": "tire, tyre, 50945, 50951",
+    "hidden": true
   }
 ]

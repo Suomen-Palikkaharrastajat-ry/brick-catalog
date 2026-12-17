@@ -6,6 +6,7 @@
  *  - indices/parts-index.json (same entries as parts-curated.json)
  *  - indices/categories/*.json (partitioned category subsets)
  *  - indices/elements-index.json (copy of data/elements-index.json)
+ *  - indices/legacy-part-names.json (copy of data/legacy-part-names.json)
  *
  * Entries of data/curated-parts.json with `"hidden": true` (LDraw "~Moved to"
  * stubs, with `"movedTo": "<target>.dat"`, and legacy parts kept for old
@@ -130,6 +131,31 @@ export function validateCuratedList(curatedList, sourceDir) {
   return errors
 }
 
+/**
+ * Checks data/legacy-part-names.json: part names that old saves use but that
+ * are not LDraw parts, so they cannot be curated. Each name must not be a
+ * curated file or exist in the synced library (if it does, curate it instead),
+ * and its `like` must be a visible curated file.
+ */
+export function validateLegacyNames(legacyNames, curatedList, sourceDir) {
+  const errors = []
+  const visible = new Set(curatedList.filter((p) => !p.hidden).map((p) => p.file))
+  const curated = new Set(curatedList.map((p) => p.file))
+  const seen = new Set()
+  for (const entry of legacyNames) {
+    const file = `${entry.name}.dat`
+    if (seen.has(entry.name)) errors.push(`legacy ${entry.name}: listed more than once`)
+    seen.add(entry.name)
+    if (!entry.reason) errors.push(`legacy ${entry.name}: needs a reason`)
+    if (curated.has(file)) errors.push(`legacy ${entry.name}: is curated; remove it from data/legacy-part-names.json`)
+    if (fs.existsSync(path.join(sourceDir, 'parts', file))) {
+      errors.push(`legacy ${entry.name}: exists in the LDraw library now; curate it (hidden) and remove it from data/legacy-part-names.json`)
+    }
+    if (!visible.has(entry.like)) errors.push(`legacy ${entry.name}: "like" ${entry.like} is not a visible curated file`)
+  }
+  return errors
+}
+
 export function buildIndices(sourceDir, destDir) {
   console.log(`[build-indices] Generating indices into ${destDir}...`)
   if (!sourceDir || !fs.existsSync(path.join(sourceDir, 'parts'))) {
@@ -152,6 +178,15 @@ export function buildIndices(sourceDir, destDir) {
       `data/curated-parts.json does not match the LDraw library in ${sourceDir} (${errors.length} problem(s)):\n  - ${errors.join('\n  - ')}`
     )
   }
+
+  const legacyJsonPath = path.join(REPO_ROOT, 'data', 'legacy-part-names.json')
+  const legacyNames = fs.existsSync(legacyJsonPath) ? JSON.parse(fs.readFileSync(legacyJsonPath, 'utf8')) : []
+  const legacyErrors = validateLegacyNames(legacyNames, curatedList, sourceDir)
+  if (legacyErrors.length > 0) {
+    throw new Error(`data/legacy-part-names.json is inconsistent (${legacyErrors.length} problem(s)):\n  - ${legacyErrors.join('\n  - ')}`)
+  }
+  fs.writeFileSync(path.join(destDir, 'legacy-part-names.json'), JSON.stringify(legacyNames), 'utf8')
+  console.log(`[build-indices] Wrote legacy-part-names.json (${legacyNames.length} names)`)
 
   const visibleList = curatedList.filter((p) => !p.hidden)
   const hiddenCount = curatedList.length - visibleList.length

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "3003b",
+    "like": "3003.dat",
+    "reason": "Not an LDraw part: absent from the official library (complete.zip 2026-11-29) and the unofficial library (ldrawunf.zip, 2026-12-17). Old saves use it for Brick 2 x 2; apps treat it as 3003."
+  },
+  {
+    "name": "3004b",
+    "like": "3004.dat",
+    "reason": "Not an LDraw part: absent from the official library (complete.zip 2026-11-29) and the unofficial library (ldrawunf.zip, 2026-12-17). Old saves and brick-sails ingest use it for Brick 1 x 2; apps treat it as 3004."
+  },
+  {
+    "name": "3005b",
+    "like": "3005.dat",
+    "reason": "Not an LDraw part: absent from the official library (complete.zip 2026-11-29) and the unofficial library (ldrawunf.zip, 2026-12-17); only 3005bpf1 exists, a ~Moved to 3005pf1 stub. Old saves and brick-sails ingest use it for Brick 1 x 1; apps treat it as 3005."
+  }
+]

@@ -30,6 +30,8 @@ Each entry of `data/curated-parts.json` is `{file, name, category, description, 
 
 Hidden entries without `movedTo` are legacy parts kept for old models (e.g. `3794b.dat`). `build-indices` fails the build when a visible entry is a `~Moved to` stub, when a hidden `movedTo` no longer matches upstream or the file is no longer a stub (un-hide it), when a chain ends at a missing or hidden entry, or when a curated file is missing from `raw/parts/`. When a weekly CI run fails this way, fix the curated list rather than the scripts.
 
+Names that old saves use but that are not LDraw parts at all (official or unofficial) go in `data/legacy-part-names.json` (`{name, like, reason}`; currently 3003b, 3004b, 3005b), not in the curated list. `build-indices` fails when a legacy name is curated or exists in the synced library, or when `like` is not a visible curated file, and copies the list to `indices/legacy-part-names.json`. brick-studio's `make curated-parts` reads it. Part aliases that LDraw does ship (e.g. `50945.dat`, `0 =Tyre ...` alias of 50951) are curated as hidden entries without `movedTo`.
+
 ## Generated Files
 
 `raw/`, `dist/`, `manifests/`, `indices/` and `bundles/` are build output and gitignored; never commit them. Only sources (`data/`, `scripts/`, `index.html`, `CNAME`, docs) are tracked. Local workflow: `npm run sync -- --curated-only && npm run build && npm test`. Brick Play's Vite dev server serves `../brick-catalog/dist`.
